@@ -5,9 +5,9 @@ These diagrams describe **what the repo actually does today**. The long-term pro
 
 | Diagram | Type | Best question it answers |
 |---------|------|---------------------------|
-| [0. Overview](#0-overview--the-simple-picture) | Context | “What runs where, in plain words?” (same as the README) |
+| [0. Overview](#0-overview--the-simple-picture) | Context | “What runs where, in plain words?” (October 2026 power-dashboard picture; the README now leads with the north-star loop) |
 | [1. Pyramid hierarchy](#1-pyramid-hierarchy--how-the-unit-breaks-down) | Hierarchy / decomposition | “What are the major pieces of the robot system?” |
-| [2. Data flow](#2-data-flow--what-actually-flows-where) | Data flow by process | “Which file sends what to whom?” (same as the README) |
+| [2. Data flow](#2-data-flow--what-actually-flows-where) | Data flow by process | “Which file sends what to whom?” (October 2026 lane-keep and dashboard map; the README diagrams are the shorter current picture) |
 | [3. PMS hub interactions](#3-pms-hub-interactions--who-talks-to-whom) | Systems interaction | “Where does power data and command authority live?” |
 | [4. Live twin tick](#4-live-twin-tick-sequence) | Sequence | “What happens every simulation step when Webots is live?” |
 | [5. Stop handshake](#5-stop-handshake-sequence) | Sequence | “How does ABS / dashboard Stop actually halt the robot?” |
@@ -20,7 +20,7 @@ Related deep dives:
 - Twin power contract: [`TWIN_POWER_BRIDGE.md`](TWIN_POWER_BRIDGE.md)
 - Residual spin / stop reliability: [`STABILITY.md`](STABILITY.md)
 - Wheeled energy baseline: [`V1_WHEELED_ENERGY_BASELINE.md`](V1_WHEELED_ENERGY_BASELINE.md)
-- Code entry points: root [`README.md`](../README.md) setup A (“Just look around”)
+- Code entry points: root [`README.md`](../README.md) quick start, and the full steps in [`SETUP.md`](SETUP.md)
 
 ---
 
@@ -42,7 +42,7 @@ Mermaid is the text format GitHub renders automatically in Markdown.
 
 ## 0. Overview — the simple picture
 
-The same diagram as the root README. Three things run on your computer; the browser talks to the dashboard; Webots and the dashboard exchange readings and commands over HTTP.
+October 2026 overview of the power dashboard. The root README now shows the north-star loop, the apartment world, and the separate scorer. This drawing is the lane-and-warehouse path: three things run on your computer, the browser talks to the dashboard, and Webots and the dashboard exchange readings and commands over HTTP.
 
 ```mermaid
 flowchart LR
@@ -353,7 +353,7 @@ Stop quality suite (longer drives + hard park + diag print):
 | Rowfit lane vision + pure-pursuit drive | **Implemented** (sim; `src/lane_vision.py`, `src/rowfit_control.py`) |
 | Sharp corners, junctions, routes | **Implemented** (sim; `src/junction_vision.py`, `src/route_policy.py`) |
 | Stereo + radar obstacle gate | **Implemented, first pass** (obstacle worlds) |
-| Warehouse, trolley, multi-trip shopping list | **Implemented, prototype** (warehouse worlds) |
+| Warehouse and multi-trip shopping list | **Implemented, prototype** (warehouse worlds). The pull-behind trolley prop was removed; it had no mass. See [`INVENTORY_TROLLEY.md`](INVENTORY_TROLLEY.md) |
 | Bipedal multi-DOF primary model | **Profile exists; wheeled is the trusted baseline** |
 | Regenerative braking energy recovery stack | **Not a first-class subsystem today** |
 
@@ -366,4 +366,4 @@ Keeping diagrams honest helps reviewers trust the rest of the engineering narrat
 1. This page — §0 overview + §2 data flow  
 2. Sequence §4 (live tick)  
 3. Sequence §5 + [`STABILITY.md`](STABILITY.md) if control reliability matters  
-4. README setup A file list → open `src/twin/bridge.py` and `src/dashboard.py`
+4. README quick start, then open `src/twin/bridge.py` and `src/dashboard.py`. Full setup steps are in [`SETUP.md`](SETUP.md)

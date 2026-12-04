@@ -4,10 +4,6 @@
 
 > **About the name.** The repository is still called `robot-battery-monitor`. That name is legacy. The project started as a battery and power monitor for a robot. The scope has grown into **ButlerBot**, a camera-first warehouse robot. This is not a battery tester, and it is not an oscilloscope-style tool. The battery page is one instrument on the robot.
 
-![ButlerBot prototype warehouse, 70 m by 65 m, with shelf rows, taped lanes, and a dock](docs/warehouse_preview.png)
-
-*The warehouse the robot drives in simulation: 70 m by 65 m, shelf rows, yellow taped lanes, a dock along the bottom. Drawn by `scripts/warehouse_builder.py`. It is a floor plan, not a photo. The repo has no picture of the robot itself.*
-
 ## Overview
 
 **Start here.**
@@ -23,6 +19,10 @@
 Dan's picture of the finished robot is "Johnny 5 working in a warehouse." The loop he wants is: take a mission, drive and perceive, log the run and score pass or fail, learn from doing that job again, then read a **bill of materials** (a BoM: a catalog of real parts with real prices) and infer a better, cheaper robot for the same job. The wheeled robot and the dashboard here are the test bench. Today those pieces run separately. Joining them into one loop is the remaining product work. Standing goals: [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md).
 
 Two pull requests are open and **not merged**: [#45](https://github.com/Daniel7505/robot-battery-monitor/pull/45) and [#47](https://github.com/Daniel7505/robot-battery-monitor/pull/47). This page describes `main` only.
+
+![ButlerBot prototype warehouse, 70 m by 65 m, with shelf rows, taped lanes, and a dock](docs/warehouse_preview.png)
+
+*The warehouse the robot drives in simulation: 70 m by 65 m, shelf rows, yellow taped lanes, a dock along the bottom. Drawn by `scripts/warehouse_builder.py`. It is a floor plan, not a photo. The repo has no picture of the robot itself.*
 
 ## Contents
 

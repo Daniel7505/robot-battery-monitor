@@ -67,6 +67,8 @@ Test files grew from 2 (2026-05-15) to 42 (2026-09-04) to 65 (2026-10-05). As of
 
 The goal is an onboard agent that picks real parts, designs the cheapest robot that can finish a mission, tests it in simulation, then builds it (`docs/NORTH_STAR.md`). The robot and dashboard here are the test bench. **The north star may change as the project learns;** when it does, record the change here with a date and the reason.
 
+**2026-12-04, Daniel + Grok Bot.** The sentence above is the parts-catalog loop, and that loop is still the build order in `docs/NORTH_STAR.md`. The wider picture, in Dan's words, is a camera-first warehouse robot (no lidar) that can take a mission such as "stock this" or "fetch that item," and that can later infer a cheaper build from the BoM once the job gets repetitive. "Johnny 5 working in a warehouse." The apartment twin is a test environment for free navigation, not the product. The root README was rewritten the same day. Pytest on `main` (`69f1931`) collects 1148 tests. The 880 figure higher up is the count as of 2026-10-25.
+
 ---
 
 ## Template for new entries

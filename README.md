@@ -75,7 +75,7 @@ The repo has the warehouse plan above and no screenshot of the 3D robot or the d
 | Where | What you see |
 |---|---|
 | **Browser** at `http://127.0.0.1:5000` | **ButlerBot Live Monitor.** Cards for battery, system draw, runtime left, and energy left. A **This lap** panel (phase, speed, position, time, energy, distance) with buttons: Forward, Back, Left, Right, Stop, Lane keep. A **Proof** panel compares measured and modeled drive energy. The badge reads **TWIN LIVE** while the lane or warehouse robot is posting, and **AWAITING TWIN** otherwise. |
-| **Webots, default world** | ButlerBot (wheels, a torso, two arms) driving a yellow double-S, about 17.4 m along the tape, ending at a red line near x = 16.5 m. Other worlds are corners, junctions, or the warehouse in the picture above. |
+| **Webots, default world** | ButlerBot (wheels, a torso, two arms) driving a yellow double-S, about 17.4 m along the tape, ending at a red line near x=16.5 m. Other worlds are corners, junctions, or the warehouse in the picture above. |
 | **Webots, apartment** | The same project, a different robot body (four driven wheels, no casters), and no tape. It explores and writes a map. It does not update the dashboard. |
 | **Terminal, no Webots** | `scripts/rowfit_sim.py` prints a small table: did the course finish, how far off the lane the robot drifted, and how long it took. |
 

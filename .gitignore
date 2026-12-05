@@ -69,3 +69,6 @@ docker-compose.override.yml
 terminals/
 mcps/
 agent-tools/
+# Stereo benchmark: generated sibling world + raw run output
+webots/worlds/*.stereo-bench.wbt
+logs/stereo_benchmark/

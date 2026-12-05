@@ -477,6 +477,13 @@ A chapter index of the apartment mapping rounds. Each line is taken from [`LESSO
 
 ## 7. Measurement, variance, and false wins
 
+### 2026-12-05 — Stereo distance benchmark (no driving)
+
+- **Commit:** this PR (`feature/stereo-distance-benchmark`); logbook + harness only, no controller change.
+- **Tried:** One scripted pass. ButlerBot teleported to 0.5/1/2/3/4 m from a plain wall, a 90° corner, a closed recessed door, the speckled box and the waist-high table in the shipped warehouse world, held still, existing `StereoObstacleSensor` read at each pose. Truth is per-pixel ray casting against the world's surfaces, in the grader only. Median error over the centre half of the image columns, rays that really hit the target.
+- **Result:** Where stereo has texture it is accurate: box error 0 to +1 cm out to 2 m, +12 cm at 3 m and -12 cm at 4 m (1 px of disparity is 47 cm at 3 m). The plain wall, the closed door and the corner are blind: 0–6% of their pixels get any depth (uniform grey, nothing to match; the only depth is floor tiles and the corner/edge seams). The table is mostly blind (7–26% fill; its 5 cm edge is a few pixels) and reads +80 cm / +40 cm too far at 3 / 4 m. No pose showed the "reads 1–2 ft too close" hunch in the pixels that did get a depth.
+- **Lesson:** Distance error is not the problem; missing depth on plain surfaces is. Plain walls need a second cue (lane/rowfit, floor-wall seam, learned doorway-fit) rather than a better stereo. No textured wall exists in the world, so that category is untested. Data: [`docs/vision_benchmark/`](vision_benchmark/summary.md).
+
 ### 2026-11-04 — Same-code variance
 
 - **Commit:** `00dae73`
